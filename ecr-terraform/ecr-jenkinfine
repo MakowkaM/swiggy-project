@@ -1,0 +1,58 @@
+pipeline {
+    agent any
+
+    parameters {
+        choice(
+            name: 'ACTION',
+            choices: ['apply', 'destroy'],
+            description: 'Select Terraform action'
+        )
+    }
+
+    stages {
+
+        stage('Terraform Init') {
+            steps {
+                dir('ecr-terraform') {
+                    sh 'terraform init --reconfigure'
+                }
+            }
+        }
+
+        stage('Terraform Validate') {
+            steps {
+                dir('ecr-terraform') {
+                    sh 'terraform validate'
+                }
+            }
+        }
+
+        stage('Terraform Plan') {
+            steps {
+                dir('ecr-terraform') {
+                    script {
+                        if (params.ACTION == 'apply') {
+                            sh 'terraform plan -out=tfplan'
+                        } else {
+                            sh 'terraform plan -destroy -out=tfplan'
+                        }
+                    }
+                }
+            }
+        }
+
+        stage('Terraform Execute') {
+            steps {
+                dir('ecr-terraform') {
+                    script {
+                        if (params.ACTION == 'apply') {
+                            sh 'terraform apply -auto-approve tfplan'
+                        } else {
+                            sh 'terraform apply -auto-approve tfplan'
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
