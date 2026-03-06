@@ -22,7 +22,7 @@ pipeline {
         }
         stage('Checkout from Git') {
             steps {
-                git branch: 'main', url: 'https://github.com/arumullayaswanth/Swiggy-GitOps-project.git'
+                git branch: 'main', url: 'https://github.com/MakowkaM/swiggy-project.git'
             }
         }
         stage("List Files") {
@@ -115,7 +115,7 @@ pipeline {
         }
         stage('Checkout Code') {
             steps {
-                git branch: 'master', url: 'https://github.com/arumullayaswanth/Swiggy-GitOps-project.git'
+                git branch: 'main', url: 'https://github.com/MakowkaM/swiggy-project.git'
             }
         }
         stage('Update Deployment file') {
